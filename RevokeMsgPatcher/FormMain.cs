@@ -340,6 +340,10 @@ namespace RevokeMsgPatcher
 
                         wechatModifier.Config = newBag.Apps["Wechat"];
                         weixinModifier.Config = newBag.Apps["Weixin"];
+                        if (newBag.Apps.ContainsKey("QQNT"))
+                        {
+                            qqntModifier.Config = newBag.Apps["QQNT"];
+                        }
 
                         getPatchJsonStatus = "SUCCESS";
                         bag = newBag;

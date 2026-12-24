@@ -44,8 +44,9 @@ namespace RevokeMsgPatcher.Matcher
                 }
             }
 
-            // 匹配数和期望的匹配数不一致时报错（当前一个特征会出现多次）
-            if (matchNum < replacePatterns.Count)
+            // 逐特征判断，任一特征没匹配上就进入错误分支
+            bool anyPatternMissed = searchMatches.Values.Any(found => !found);
+            if (anyPatternMissed)
             {
                 Tuple<bool, SortedSet<string>> res = IsAllReplaced(fileByteArray, replacePatterns, searchMatches);
                 if (res.Item1)
@@ -60,7 +61,16 @@ namespace RevokeMsgPatcher.Matcher
                     }
                     else
                     {
-                        throw new BusinessException("match_inconformity", $"特征比对：当前特征码匹配数[{matchNum}]和期望的匹配数[{replacePatterns.Count}]不一致。\n" +
+                        List<string> missed = new List<string>();
+                        for (int i = 0; i < replacePatterns.Count; i++)
+                        {
+                            ReplacePattern missedPattern = replacePatterns[i];
+                            if (!searchMatches[missedPattern] && !res.Item2.Contains(missedPattern.Category))
+                            {
+                                missed.Add($"第{i + 1}个特征[{missedPattern.Category}]");
+                            }
+                        }
+                        throw new BusinessException("match_inconformity", $"特征比对：以下特征未匹配：【{string.Join("、", missed)}】，当前特征码匹配数[{matchNum}]和期望的匹配数[{replacePatterns.Count}]不一致。\n" +
                             $"出现此种情况的一般有如下可能：\n" +
                             $"1. 你可能已经安装了某个功能的补丁，请选择未安装功能进行安装。\n" +
                             $"2. 如果当前版本为最新版本，特征码可能出现变化（可能性比较低），请联系作者处理。");
