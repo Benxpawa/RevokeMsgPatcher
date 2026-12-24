@@ -17,7 +17,7 @@ namespace RevokeMsgPatcher
             {
                 Apps = AppConfig(),
                 LatestVersion = "2.2",
-                PatchVersion = 20261109,
+                PatchVersion = 20261224,
                 Notice = "",
                 NoticeUrl = "",
             };
@@ -130,7 +130,7 @@ namespace RevokeMsgPatcher
                         "wrapper.node",
                         new List<CommonModifyInfo>
                         {
-                            // QQNT 9.9.36-53644、9.9.37-54395 x64，用户已反馈本防撤回方案测试正常。
+                            // QQNT 9.9.36-53644、9.9.37-54395 用户已反馈测试正常；9.9.38-55723 静态核验特征唯一匹配。
                             // 匹配器使用 wrapper.node 的 PE 文件版本（分别为 9.8.0.24541、9.8.0.24704）；版本范围左开右闭。
                             // 3F 为通配符；保留栈偏移、相对地址，群聊固定走错误清理分支，私聊固定跳到空集合清理分支。
                             new CommonModifyInfo
@@ -144,15 +144,15 @@ namespace RevokeMsgPatcher
                                     {
                                         Search = ByteUtil.HexStringToByteArray("48 8B 95 3F 3F 3F 3F 4C 8B 85 3F 3F 3F 3F 4C 89 C0 48 29 D0 48 83 F8 07 0F 87 3F 3F 3F 3F 48 8D 35 3F 3F 3F 3F 6A 5C 5A 48 89 F1"),
                                         Replace = ByteUtil.HexStringToByteArray("48 8B 95 3F 3F 3F 3F 4C 8B 85 3F 3F 3F 3F 4C 89 C0 48 29 D0 48 83 F8 07 90 90 90 90 90 90 48 8D 35 3F 3F 3F 3F 6A 5C 5A 48 89 F1"),
-                                        Category = "防撤回",
-                                        Tips = "9.9.36-53644 、9.9.37-54395 验证通过"
+                                        Category = "群聊防撤回",
+                                        Tips = "9.9.36-53644 、9.9.37-54395 验证通过；9.9.38-55723 静态核验"
                                     },
                                     new ReplacePattern
                                     {
                                         Search = ByteUtil.HexStringToByteArray("48 8B 85 3F 3F 3F 3F 48 3B 85 3F 3F 3F 3F 0F 84 3F 3F 3F 3F 48 8B 85 3F 3F 3F 3F 48 8B 08 48 8B 41 08 48 83 C1 08 6A 06 5A FF 90 28 01 00 00 84 C0 0F 84 3F 3F 3F 3F"),
                                         Replace = ByteUtil.HexStringToByteArray("48 8B 85 3F 3F 3F 3F 48 3B 85 3F 3F 3F 3F 90 E9 3F 3F 3F 3F 48 8B 85 3F 3F 3F 3F 48 8B 08 48 8B 41 08 48 83 C1 08 6A 06 5A FF 90 28 01 00 00 84 C0 0F 84 3F 3F 3F 3F"),
-                                        Category = "防撤回",
-                                        Tips = "9.9.36-53644 、9.9.37-54395 验证通过"
+                                        Category = "私聊防撤回",
+                                        Tips = "9.9.36-53644 、9.9.37-54395 验证通过；9.9.38-55723 静态核验"
                                     }
                                 }
                             }
